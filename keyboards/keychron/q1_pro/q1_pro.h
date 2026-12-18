@@ -16,40 +16,4 @@
 
 #pragma once
 
-#include "quantum.h"
-#ifdef VIA_ENABLE
-#    include "via.h"
-#endif
-
-#define ___ KC_NO
-
-#ifdef VIA_ENABLE
-#    define USER_START QK_KB_0
-#else
-#    define USER_START SAFE_RANGE
-#endif
-
-// clang-format off
-enum {
-    KC_LOPTN = USER_START,
-    KC_ROPTN,
-    KC_LCMMD,
-    KC_RCMMD,
-    KC_TASK,
-    KC_FILE,
-    KC_SNAP,
-    KC_CTANA,
-    KC_SIRI,
-#ifdef KC_BLUETOOTH_ENABLE
-    BT_HST1,
-    BT_HST2,
-    BT_HST3,
-    BAT_LVL,
-#else
-    BT_HST1 = _______,
-    BT_HST2 = _______,
-    BT_HST3 = _______,
-    BAT_LVL = _______,
-#endif
-    NEW_SAFE_RANGE
-};
+#include "keychron.h"

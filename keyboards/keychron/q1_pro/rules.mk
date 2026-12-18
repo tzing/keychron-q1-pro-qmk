@@ -1,6 +1,8 @@
-# Enter lower-power sleep mode when on the ChibiOS idle thread
-OPT_DEFS += -DCORTEX_ENABLE_WFI_IDLE=TRUE
-OPT_DEFS += -DNO_USB_STARTUP_CHECK -DENABLE_FACTORY_TEST
+include keyboards/keychron/common/keychron_common.mk
+include keyboards/keychron/common/wireless/bluetooth.mk
 
-include keyboards/keychron/bluetooth/bluetooth.mk
-include keyboards/keychron/common/common.mk
+# Link the board's HC595 scanner instead of QMK's weak matrix hooks.
+SRC += keyboards/keychron/q1_pro/matrix.c
+
+# Keep VIA matrix polling disabled on this board.
+OPT_DEFS += -UVIA_INSECURE
