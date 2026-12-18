@@ -188,7 +188,7 @@ __attribute__((weak)) void lpm_enter_low_power(void) {
 #ifdef P24G_MODE_SELECT_PIN
     palEnableLineEvent(P24G_MODE_SELECT_PIN, PAL_EVENT_MODE_BOTH_EDGES);
 #endif
-#ifdef BT_MODE_SELECT_PIN
+#if defined(BT_MODE_SELECT_PIN) && !defined(BT_MODE_SELECT_NO_WAKE)
     palEnableLineEvent(BT_MODE_SELECT_PIN, PAL_EVENT_MODE_BOTH_EDGES);
 #endif
     matrix_enter_low_power();
@@ -239,7 +239,8 @@ __attribute__((weak)) void lpm_wakeup(void) {
 #if defined(KC_BLUETOOTH_ENABLE)
     palDisableLineEvent(WIRELESS_TO_MCU_INT_PIN);
 #endif
-#ifdef ENCODER_ENABLE
+    // The CKBT51 fast wake path skips halInit() and retains the encoder EXTI events.
+#if defined(ENCODER_ENABLE) && !defined(KC_BLUETOOTH_ENABLE)
     encoder_cb_init();
 #endif
 
@@ -253,7 +254,7 @@ __attribute__((weak)) void lpm_wakeup(void) {
 #ifdef P24G_MODE_SELECT_PIN
     palDisableLineEvent(P24G_MODE_SELECT_PIN);
 #endif
-#ifdef BT_MODE_SELECT_PIN
+#if defined(BT_MODE_SELECT_PIN) && !defined(BT_MODE_SELECT_NO_WAKE)
     palDisableLineEvent(BT_MODE_SELECT_PIN);
 #endif
 #ifdef USB_POWER_SENSE_PIN
