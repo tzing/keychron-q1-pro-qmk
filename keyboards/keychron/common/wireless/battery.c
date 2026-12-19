@@ -15,6 +15,9 @@
  */
 
 #include "quantum.h"
+#ifdef KEYCHRON_BATTERY_REPORT_ENABLE
+#    include "battery_report.h"
+#endif
 #include "wireless.h"
 #include "battery.h"
 #include "transport.h"
@@ -139,6 +142,9 @@ __attribute__((weak)) void battery_calculate_voltage(bool src_bt, uint16_t value
 
 void battery_set_voltage(uint16_t value) {
     voltage = value;
+#ifdef KEYCHRON_BATTERY_REPORT_ENABLE
+    battery_report_notify_sample();
+#endif
 }
 
 uint16_t battery_get_voltage(void) {

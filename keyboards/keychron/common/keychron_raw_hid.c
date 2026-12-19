@@ -15,6 +15,9 @@
  */
 
 #include QMK_KEYBOARD_H
+#ifdef KEYCHRON_BATTERY_REPORT_ENABLE
+#    include "battery_report.h"
+#endif
 #include "keychron_common.h"
 #include "keychron_raw_hid.h"
 #include "raw_hid.h"
@@ -245,6 +248,11 @@ bool kc_raw_hid_rx(uint8_t src, uint8_t *data, uint8_t length) {
         case 0xA9:
             analog_matrix_rx(data, length);
             return true;
+#    endif
+#    ifdef KEYCHRON_BATTERY_REPORT_ENABLE
+        case 0xAC:
+            if (src != RAW_HID_SRC_USB || !battery_report_prepare_reply(data, length)) return false;
+            break;
 #    endif
         case 0xAA:
             if (src == RAW_HID_SRC_USB) {
